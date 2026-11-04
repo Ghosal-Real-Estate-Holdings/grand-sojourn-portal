@@ -276,6 +276,7 @@
   var adminGateLoading = false;
   var armedRemoveGroup = null;
   var importStatus = null;
+  var reservationSort = {};
 
   function el(tag, attrs, children){
     var e = document.createElement(tag);
@@ -364,15 +365,48 @@
     return (group.reservations || []).filter(function(r){ return !HIDDEN_STATUS_RE.test(r.status || ''); });
   }
 
-  function sortedReservations(list){
+  function reservationSortControl(scope){
+    var selected = reservationSort[scope] || 'room';
+    var selectId = 'reservation-sort-' + scope;
+    return el('div', { class:'field', style:'max-width:320px;margin-bottom:1rem;' }, [
+      el('label', { for:selectId }, ['Sort reservations by']),
+      el('select', { id:selectId, onchange:function(e){
+        reservationSort[scope] = e.target.value;
+        render();
+        document.getElementById(selectId).focus();
+      } }, [
+        ['room', 'Room number'],
+        ['checkIn-asc', 'Arrival date — earliest first'],
+        ['checkIn-desc', 'Arrival date — latest first'],
+        ['checkOut-asc', 'Departure date — earliest first'],
+        ['checkOut-desc', 'Departure date — latest first']
+      ].map(function(option){
+        return el('option', { value:option[0], selected: selected === option[0] ? 'selected' : null }, [option[1]]);
+      }))
+    ]);
+  }
+
+  function sortedReservations(list, scope){
+    var sort = (reservationSort[scope] || 'room').split('-');
     return list.slice().sort(function(a,b){
+      if (sort[0] !== 'room'){
+        var ad = a[sort[0]] || '', bd = b[sort[0]] || '';
+        // Keep missing dates last for either direction.
+        if (!!ad !== !!bd) return ad ? -1 : 1;
+        var dateOrder = ad.localeCompare(bd);
+        if (dateOrder) return sort[1] === 'desc' ? -dateOrder : dateOrder;
+      }
+      return compareReservationRooms(a,b);
+    });
+  }
+
+  function compareReservationRooms(a,b){
       var an = parseInt(a.roomNumber, 10), bn = parseInt(b.roomNumber, 10);
       var aHas = !isNaN(an), bHas = !isNaN(bn);
       if (aHas && bHas && an !== bn) return an - bn;
       if (aHas !== bHas) return aHas ? -1 : 1;
       return String(a.roomNumber||'').localeCompare(String(b.roomNumber||'')) ||
              String(a.checkIn||'').localeCompare(String(b.checkIn||''));
-    });
   }
 
   function guestCountOf(r){
@@ -483,7 +517,7 @@
 
   function buildDashboard(){
     var g = loggedInGroup;
-    var list = sortedReservations(visibleReservations(g));
+    var list = sortedReservations(visibleReservations(g), 'dashboard');
     var stats = summarize(list);
     var wrap = el('div', {});
 
@@ -509,6 +543,7 @@
     if (list.length === 0){
       section.appendChild(el('div', { class:'empty-note' }, ['No guest rooms have been reserved in your block yet.']));
     } else {
+      section.appendChild(reservationSortControl('dashboard'));
       var tableWrap = el('div', { class:'table-wrap' });
       var table = el('table', { class:'reservation-table' }, [
         el('thead', {}, [ el('tr', {}, [
@@ -692,6 +727,7 @@
           : el('button', { class:'link-btn', onclick:function(){ armedRemoveGroup = g.id; render(); } }, ['Remove event'])
       ]);
       card.appendChild(head);
+      card.appendChild(reservationSortControl(g.id));
 
       var tableWrap = el('div', { class:'table-wrap' });
       var table = el('table', { class:'reservation-table editable' }, [
@@ -702,7 +738,7 @@
           el('th', {}, ['Adults']), el('th', {}, ['Children']),
           el('th', {}, ['Status']), el('th', {}, [''])
         ])]),
-        el('tbody', {}, g.reservations.map(function(r, rIdx){
+        el('tbody', {}, sortedReservations(g.reservations, g.id).map(function(r){
           return el('tr', {}, [
             el('td', {}, [ el('input', { type:'text', value:r.roomType, oninput:function(e){ r.roomType = e.target.value; } }) ]),
             el('td', {}, [ el('input', { type:'text', value:r.roomNumber, style:'min-width:60px;', oninput:function(e){ r.roomNumber = e.target.value; } }) ]),
@@ -714,7 +750,7 @@
             el('td', {}, [ el('input', { type:'text', value:r.adults, style:'min-width:55px;', oninput:function(e){ r.adults = e.target.value; } }) ]),
             el('td', {}, [ el('input', { type:'text', value:r.children, style:'min-width:55px;', oninput:function(e){ r.children = e.target.value; } }) ]),
             el('td', {}, [ el('input', { type:'text', value:r.status, oninput:function(e){ r.status = e.target.value; } }) ]),
-            el('td', {}, [ el('button', { class:'link-btn', onclick:function(){ g.reservations.splice(rIdx, 1); render(); } }, ['Remove']) ])
+            el('td', {}, [ el('button', { class:'link-btn', onclick:function(){ g.reservations.splice(g.reservations.indexOf(r), 1); render(); } }, ['Remove']) ])
           ]);
         }))
       ]);
