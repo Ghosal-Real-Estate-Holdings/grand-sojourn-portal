@@ -1194,6 +1194,21 @@
           "guestCountRaw": 2,
           "status": "Confirmed",
           "reservationNumber": "5QUPK0ZZT9"
+        },
+        {
+          "id": "r-import-20261231-g831929643711-310-2027-04-15",
+          "roomType": "The Lookout",
+          "roomNumber": "310",
+          "guestName": "",
+          "guestEmail": "",
+          "guestPhone": "",
+          "checkIn": "2027-04-15",
+          "checkOut": "2027-04-18",
+          "adults": 2,
+          "children": 0,
+          "guestCountRaw": 2,
+          "status": "Confirmed",
+          "reservationNumber": ""
         }
       ]
     },
@@ -1715,6 +1730,36 @@
           "children": 0,
           "guestCountRaw": 2,
           "status": "Confirmed"
+        },
+        {
+          "id": "r-import-20261231-g837693472642-310-2027-03-19",
+          "roomType": "The Lookout",
+          "roomNumber": "310",
+          "guestName": "",
+          "guestEmail": "",
+          "guestPhone": "",
+          "checkIn": "2027-03-19",
+          "checkOut": "2027-03-21",
+          "adults": 2,
+          "children": 0,
+          "guestCountRaw": 2,
+          "status": "Confirmed",
+          "reservationNumber": ""
+        },
+        {
+          "id": "r-import-20261231-g837693472642-131-2027-03-19",
+          "roomType": "The Grove",
+          "roomNumber": "131",
+          "guestName": "",
+          "guestEmail": "",
+          "guestPhone": "",
+          "checkIn": "2027-03-19",
+          "checkOut": "2027-03-21",
+          "adults": 2,
+          "children": 0,
+          "guestCountRaw": 2,
+          "status": "Confirmed",
+          "reservationNumber": ""
         }
       ]
     },
@@ -1768,6 +1813,36 @@
           "children": 0,
           "guestCountRaw": 4,
           "status": "Confirmed"
+        },
+        {
+          "id": "r-import-20261231-g299845437356-127-2027-09-30",
+          "roomType": "The Grove",
+          "roomNumber": "127",
+          "guestName": "",
+          "guestEmail": "",
+          "guestPhone": "",
+          "checkIn": "2027-09-30",
+          "checkOut": "2027-10-03",
+          "adults": 2,
+          "children": 0,
+          "guestCountRaw": 2,
+          "status": "Confirmed",
+          "reservationNumber": ""
+        },
+        {
+          "id": "r-import-20261231-g299845437356-128-2027-10-01",
+          "roomType": "The Grove",
+          "roomNumber": "128",
+          "guestName": "",
+          "guestEmail": "",
+          "guestPhone": "",
+          "checkIn": "2027-10-01",
+          "checkOut": "2027-10-03",
+          "adults": 2,
+          "children": 0,
+          "guestCountRaw": 2,
+          "status": "Confirmed",
+          "reservationNumber": ""
         }
       ]
     },
@@ -1993,5 +2068,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-11-18T19:23:49.476Z"
+  "lastUpdated": "2026-12-31T17:02:38.566Z"
 }
